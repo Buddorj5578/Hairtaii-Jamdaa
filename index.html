@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Миний Бишрэлтгуа-д ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            background: #050505;
+            color: #fff;
+            font-family: 'Times New Roman', serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Ар талын бүдэг зүрхэн эффект */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #3d0000 0%, #000 80%);
+        }
+
+        .section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #ff2d55;
+            text-shadow: 0 0 25px rgba(255, 45, 85, 0.6);
+            margin-bottom: 15px;
+        }
+
+        .poem {
+            font-size: 1.4rem;
+            max-width: 650px;
+            line-height: 1.8;
+            color: #ffccd5;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .big-love {
+            font-size: 4rem;
+            color: #ff0040;
+            font-weight: bold;
+            letter-spacing: 5px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #ff2d55;
+            font-size: 18px;
+            animation: float 6s linear infinite;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            from { transform: translateY(110vh) translateX(0); opacity: 1; }
+            to { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg"></div>
+
+    <div class="section">
+        <h1>Миний Бишрэлтгуа-д... ❤️</h1>
+        <p style="color: #ff758f; font-style: italic;">(Доошоо аажуухан гүйлгээрэй)</p>
+    </div>
+
+    <div class="section"><p class="poem">Тэнгэрт түгэх түмэн одод дундаас,<br>Тэс өөрөөр гэрэлтэх миний Бишрэлтгуа.</p></div>
+    <div class="section"><p class="poem">Хоёрхон олдохгүй энэ л амьдралд,<br>Хосгүй ганцхан Бишрэлтгуа минь минийх.</p></div>
+    <div class="section"><p class="poem">Хэлж амжаагүй үгс минь зүрхэнд хадгалаастай,<br>Хэмнэл бүрээрээ Бишрэлтгуа гэж шивнээстэй.</p></div>
+    <div class="section"><p class="poem">Харанхуй шөнөөр зам алдахгүй ээ,<br>Бишрэлтгуа минь миний гэрэлтүүлэгч цагаан од.</p></div>
+    <div class="section"><p class="poem">Ирж буй онд ч, ирээдүй бүхэнд ч,<br>Ижилгүй хайраараа Бишрэлтгуагаа л хайрлана.</p></div>
+    <div class="section"><p class="poem">Унтах бүртээ зүүдэндээ чамтайгаа уулзаж,<br>Сэрэх бүртээ зүрхэндээ Бишрэлтгуагаа мэдэрдэг.</p></div>
+    <div class="section"><p class="poem">Хүйтэн өвөл Бишрэлтгуагийн минь гар дулаахан,<br>Хүсэл дүүрэн харц чинь зүрхэнд минь халуун.</p></div>
+    <div class="section"><p class="poem">Бидний хайр үлгэр мэт эхэлж,<br>Бишрэлтгуатайгаа бичсэн түүх бүхэн диваажин мэт үргэлжилнэ.</p></div>
+    <div class="section"><p class="poem">Миний Бишрэлтгуа гэж бардам хэлэх бүрт,<br>Миний ертөнц бүхэлдээ гэрэлтдэг.</p></div>
+    <div class="section"><p class="poem">"Хайртай шүү" гэдэг үг багадам тийм ихээр,<br>Бишрэлтгуа чамайгаа би насан туршдаа хайрлана.</p></div>
+
+    <div class="section">
+        <div class="big-love">ХАЙРТАЙ ШҮҮ</div>
+        <p style="margin-top: 25px; color: #ff8fa3; font-size: 1.5rem;">2025 оны мэнд хүргэе!</p>
+    </div>
+
+    <script>
+        // Шүлэг харуулах эффект
+        const poems = document.querySelectorAll('.poem');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.6 });
+
+        poems.forEach(p => observer.observe(p));
+
+        // Зүрхнүүд үүсгэх
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💖', '✨', '🌹'][Math.floor(Math.random() * 4)];
+            heart.classList.add('floating-heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 4) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
